@@ -76,9 +76,26 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-white/[0.08] pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left text-xs text-white/55">
-          <p>© {new Date().getFullYear()} MZT Construction inc. Tous droits réservés.</p>
-          <div className="flex flex-wrap justify-center gap-6">
+        <div className="border-t border-white/[0.08] pt-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 lg:gap-6 text-center text-xs text-white/55">
+          <p className="min-w-0 lg:text-left">© {new Date().getFullYear()} MZT Construction inc. Tous droits réservés.</p>
+          <a
+            href="https://kua.quebec"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Fait localement par KUA (nouvel onglet)"
+            className="inline-flex min-h-8 items-center justify-center gap-2 justify-self-center rounded-sm text-white/65 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-[#1B1B1B]"
+          >
+            <span>Fait localement par</span>
+            <img
+              src={`${import.meta.env.BASE_URL}images/kua-logo.png`}
+              alt="KUA"
+              width={1024}
+              height={352}
+              className="h-4 w-auto shrink-0"
+              loading="lazy"
+            />
+          </a>
+          <div className="flex min-w-0 flex-wrap justify-center lg:justify-end gap-x-6 gap-y-3 lg:text-right">
             <Link href={PRIVACY_PATH} className="hover:text-white transition-colors">Politique de confidentialité</Link>
             <a href="mailto:mztconstruction2018@hotmail.com?subject=Confidentialit%C3%A9" className="hover:text-white transition-colors">Questions sur la confidentialité</a>
             <a href="mailto:mztconstruction2018@hotmail.com" className="hover:text-white transition-colors">Nous écrire</a>
